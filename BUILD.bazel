@@ -1,0 +1,12 @@
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+
+genrule(
+    name = "dummy_genrule",
+    cmd = "echo 'Hello, World!' > \"$@\"",
+    outs = ["output.txt"],
+)
+
+sh_binary(
+    name = "persistent_worker",
+    srcs = ["persistent_worker.sh"],
+)
